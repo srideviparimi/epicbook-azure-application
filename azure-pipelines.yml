@@ -18,29 +18,29 @@ steps:
     sudo apt install -y ansible
   displayName: "Install Ansible"
 
-# Create .ssh folder
+# Create SSH folder
 - script: |
     mkdir -p ~/.ssh
     chmod 700 ~/.ssh
   displayName: "Create .ssh directory"
 
-# Load SSH private key
-- task: InstallSSHKey@0
-  inputs:
-    sshKeySecureFile: 'id_ed25519'
-  displayName: "Setup SSH Key"
+# MANUAL SSH KEY SETUP (this replaces InstallSSHKey@0)
+- script: |
+    echo "$(SSH_PRIVATE_KEY)" > ~/.ssh/id_ed25519
+    chmod 600 ~/.ssh/id_ed25519
+  displayName: "Load SSH Key"
 
-# Add known hosts (this avoids the hostname error)
+# Add known hosts
 - script: |
     ssh-keyscan $(WEB) >> ~/.ssh/known_hosts
     ssh-keyscan $(APP) >> ~/.ssh/known_hosts
     chmod 644 ~/.ssh/known_hosts
   displayName: "Add known hosts"
 
-# (Optional but useful) test SSH connection
+# Test SSH
 - script: |
-    ssh -o StrictHostKeyChecking=no azureuser@$(WEB) "echo Connected to WEB"
-    ssh -o StrictHostKeyChecking=no azureuser@$(APP) "echo Connected to APP"
+    ssh -i ~/.ssh/id_ed25519 azureuser@$(WEB) "echo WEB OK"
+    ssh -i ~/.ssh/id_ed25519 azureuser@$(APP) "echo APP OK"
   displayName: "Test SSH Connection"
 
 # Run Ansible
