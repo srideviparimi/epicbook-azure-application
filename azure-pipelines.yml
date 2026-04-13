@@ -22,9 +22,20 @@ steps:
 - script: |
     mkdir -p ~/.ssh
     chmod 700 ~/.ssh
-    echo "$(SSH_PRIVATE_KEY)" | tr -d '\r' > ~/.ssh/id_ed25519
-    chmod 600 ~/.ssh/id_ed25519
   displayName: "Create .ssh directory"
+
+# 🔥 DOWNLOAD PRIVATE KEY FROM SECURE FILES
+- task: DownloadSecureFile@1
+  name: sshKey
+  inputs:
+    secureFile: 'id_ed25519'
+
+# Move key to ~/.ssh and fix permissions
+- script: |
+    cp $(sshKey.secureFilePath) ~/.ssh/id_ed25519
+    chmod 600 ~/.ssh/id_ed25519
+    ls -l ~/.ssh
+  displayName: "Setup SSH Key"
 
 
 # Add known hosts
