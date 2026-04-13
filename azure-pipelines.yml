@@ -1,8 +1,3 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
 trigger:
 - main
 
@@ -10,25 +5,39 @@ pool:
   name: 'epicbook'
 
 variables:
-  KNOWN_HOSTS = |
-    20.151.4.26 {{ ssh_public_key }}
-    20.151.137.135 {{ ssh_public_key }} 
-    
+  WEB: 20.151.4.26
+  APP: 20.151.137.135
+
+steps:
+
+- checkout: self
+
 # Install Ansible
 - script: |
     sudo apt update
     sudo apt install -y ansible
   displayName: "Install Ansible"
 
-# Add SSH key
+# Create .ssh folder and set permissions
+- script: |
+    mkdir -p ~/.ssh
+    chmod 700 ~/.ssh
+  displayName: "Create .ssh directory"
+
+# Load SSH private key from Secure Files
 - task: InstallSSHKey@0
   inputs:
-    knownHostsEntry: $KNOWN_HOSTS
-    sshPublicKey: {{ ssh_public_key }}
     sshKeySecureFile: 'id_ed25519'
   displayName: "Setup SSH Key"
 
-# Run Ansible Playbook
+# Add known hosts (creates known_hosts file automatically)
+- script: |
+    ssh-keyscan $(WEB) >> ~/.ssh/known_hosts
+    ssh-keyscan $(APP) >> ~/.ssh/known_hosts
+    chmod 644 ~/.ssh/known_hosts
+  displayName: "Add known hosts"
+
+# Run Ansible playbook
 - script: |
     cd ansible
     ansible-playbook -i inventory site.yml
