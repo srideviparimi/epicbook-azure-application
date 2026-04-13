@@ -1,7 +1,10 @@
-- name: run common tasks like update and upgrade
-  ansible.builtin.import_role:
-    name: common
-    tasks_from: common
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+
+- name: Upgrade all packages
+  ansible.builtin.apt:
+    upgrade: dist
 
 - name: Install Node.js
   ansible.builtin.apt: |
