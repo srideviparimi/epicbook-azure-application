@@ -1,6 +1,6 @@
 - name: run common tasks like update and upgrade
   ansible.builtin.import_role:
-    name: myrole
+    name: frontend
     tasks_from: common
     
 - name: Install nginx
