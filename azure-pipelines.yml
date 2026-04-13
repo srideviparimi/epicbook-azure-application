@@ -8,6 +8,12 @@ trigger:
 
 pool:
   name: 'epicbook'
+
+variables:
+  KNOWN_HOSTS = |
+    20.151.4.26 {{ ssh_public_key }}
+    20.151.137.135 {{ ssh_public_key }} 
+    
 # Install Ansible
 - script: |
     sudo apt update
@@ -17,9 +23,9 @@ pool:
 # Add SSH key
 - task: InstallSSHKey@0
   inputs:
-    knownHostsEntry: 'your-known-hosts'
-    sshPublicKey: 'your-public-key'
-    sshKeySecureFile: 'your-private-key'
+    knownHostsEntry: $KNOWN_HOSTS
+    sshPublicKey: {{ ssh_public_key }}
+    sshKeySecureFile: 'id_ed25519'
   displayName: "Setup SSH Key"
 
 # Run Ansible Playbook
