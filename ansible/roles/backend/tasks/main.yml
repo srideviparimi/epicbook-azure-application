@@ -1,6 +1,6 @@
 - name: run common tasks like update and upgrade
   ansible.builtin.import_role:
-    name: backend
+    name: common
     tasks_from: common
 
 - name: Install Node.js
