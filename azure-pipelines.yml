@@ -22,13 +22,10 @@ steps:
 - script: |
     mkdir -p ~/.ssh
     chmod 700 ~/.ssh
-  displayName: "Create .ssh directory"
-
-# MANUAL SSH KEY SETUP (this replaces InstallSSHKey@0)
-- script: |
     echo "$(SSH_PRIVATE_KEY)" | tr -d '\r' > ~/.ssh/id_ed25519
     chmod 600 ~/.ssh/id_ed25519
-  displayName: "Load SSH Key"
+  displayName: "Create .ssh directory"
+
 
 # Add known hosts
 - script: |
