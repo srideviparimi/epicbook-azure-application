@@ -7,7 +7,7 @@
     upgrade: dist
 
 - name: Install Node.js
-  ansible.builtin.apt: |
+  ansible.builtin.apt: 
     name: 
      - nodejs
      - npm 
