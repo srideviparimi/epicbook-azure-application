@@ -54,5 +54,5 @@ steps:
 # Run Ansible
 - script: |
     cd ansible
-    ansible-playbook -i inventory site.yml
+    ansible-playbook -i inventory site.yml -vvv
   displayName: "Run Ansible Playbook"
