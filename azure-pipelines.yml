@@ -1,0 +1,29 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  name: 'epicbook'
+# Install Ansible
+- script: |
+    sudo apt update
+    sudo apt install -y ansible
+  displayName: "Install Ansible"
+
+# Add SSH key
+- task: InstallSSHKey@0
+  inputs:
+    knownHostsEntry: 'your-known-hosts'
+    sshPublicKey: 'your-public-key'
+    sshKeySecureFile: 'your-private-key'
+  displayName: "Setup SSH Key"
+
+# Run Ansible Playbook
+- script: |
+    cd ansible
+    ansible-playbook -i inventory site.yml
+  displayName: "Run Ansible Playbook"
