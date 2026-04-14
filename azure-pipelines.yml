@@ -5,8 +5,8 @@ pool:
   name: 'epicbook'
 
 variables:
-  WEB: 20.151.4.26
-  APP: 20.151.137.135
+  WEB: 20.151.202.194
+  APP: 52.138.4.60
 
 steps:
 
