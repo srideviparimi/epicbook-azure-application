@@ -4,13 +4,25 @@
     "password": "Khammam12345",
     "database": "epicbook",
     "host": "epicbook-mysql1203.mysql.database.azure.com",
-    "dialect": "mysql"
+    "dialect": "mysql",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    }
   },
   "production": {
     "username": "mysqladmin",
     "password": "Khammam12345",
     "database": "epicbook",
     "host": "epicbook-mysql1203.mysql.database.azure.com",
-    "dialect": "mysql"
+    "dialect": "mysql",
+    "dialectOptions": {
+      "ssl": {
+        "require": true,
+        "rejectUnauthorized": false
+      }
+    }
   }
 }
