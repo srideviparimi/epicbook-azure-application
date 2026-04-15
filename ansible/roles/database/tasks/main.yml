@@ -8,20 +8,6 @@
     update_cache: yes
   become: yes
 
-- name: Create MySQL SSL directory
-  ansible.builtin.file:
-    path: /etc/mysql/ssl
-    state: directory
-    mode: '0755'
-  become: yes
-
-- name: Download Azure MySQL CA certificate
-  ansible.builtin.get_url:
-    url: https://dl.cacerts.digicert.com/DigiCertGlobalRootCA.crt.pem
-    dest: /etc/mysql/ssl/DigiCertGlobalRootCA.crt.pem
-    mode: '0644'
-  become: yes
-
 - name: Create database
   community.mysql.mysql_db:
     name: "{{ db_name }}"
@@ -30,7 +16,7 @@
     login_user: "{{ db_admin_user }}"
     login_password: "{{ db_admin_password }}"
     login_port: 3306
-    ssl_ca: /etc/mysql/ssl/DigiCertGlobalRootCA.crt.pem
+    ssl_ca: /etc/ssl/certs/ca-certificates.crt
     check_hostname: false
 
 - name: Create application database user
@@ -44,7 +30,7 @@
     login_user: "{{ db_admin_user }}"
     login_password: "{{ db_admin_password }}"
     login_port: 3306
-    ssl_ca: /etc/mysql/ssl/DigiCertGlobalRootCA.crt.pem
+    ssl_ca: /etc/ssl/certs/ca-certificates.crt
     check_hostname: false
 
 - name: Import database schema and seed data
@@ -53,6 +39,7 @@
           --user={{ db_admin_user }} \
           --password={{ db_admin_password }} \
           --ssl-mode=REQUIRED \
+          --ssl-ca=/etc/ssl/certs/ca-certificates.crt \
           {{ db_name }} < {{ app_dest }}/db/{{ item }}
   loop:
     - BuyTheBook_Schema.sql
