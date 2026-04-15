@@ -28,10 +28,12 @@
     group: www-data
     mode: '0755'
 
-- name: Copy application code
-  ansible.builtin.copy:
-    src: ../
+- name: Clone application code
+  ansible.builtin.git:
+    repo: "https://github.com/pravinmishraaws/theepicbook.git"
     dest: "{{ app_dest }}"
+    version: main
+    force: yes
 
 # - name: Create config directory
 #   ansible.builtin.file:
