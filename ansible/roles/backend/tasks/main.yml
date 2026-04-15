@@ -20,20 +20,20 @@
   become: yes
 
 # --- DEPLOY CODE ---
-- name: Ensure app directory exists
-  ansible.builtin.file:
-    path: "{{ app_dest }}"
-    state: directory
-    owner: "{{ app_user }}"
-    group: www-data
-    mode: '0755'
+# - name: Ensure app directory exists
+#   ansible.builtin.file:
+#     path: "{{ app_dest }}"
+#     state: directory
+#     owner: "{{ app_user }}"
+#     group: www-data
+#     mode: '0755'
 
-- name: Clone application code
-  ansible.builtin.git:
-    repo: "https://github.com/pravinmishraaws/theepicbook.git"
-    dest: "{{ app_dest }}"
-    version: main
-    force: yes
+# - name: Clone application code
+#   ansible.builtin.git:
+#     repo: "https://github.com/pravinmishraaws/theepicbook.git"
+#     dest: "{{ app_dest }}"
+#     version: main
+#     force: yes
 
 # - name: Create config directory
 #   ansible.builtin.file:
