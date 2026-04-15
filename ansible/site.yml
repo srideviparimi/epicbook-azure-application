@@ -12,7 +12,7 @@
     - backend
  
 - name: database configuration
-  hosts: database
+  hosts: backend
   become: true
   roles:
     - database
