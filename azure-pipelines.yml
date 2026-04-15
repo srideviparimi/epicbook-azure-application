@@ -51,8 +51,13 @@ steps:
     ssh -i ~/.ssh/id_ed25519 azureuser@$(APP) "echo APP OK"
   displayName: "Test SSH Connection"
 
+- script: |
+    cd ansible
+    ansible-inventory -i inventory.ini --list
+  displayName: "Debug Inventory"
+
 # Run Ansible
 - script: |
     cd ansible
-    ansible-playbook -i inventory site.yml -vvv
+    ansible-playbook -i inventory.ini site.yml -vvv
   displayName: "Run Ansible Playbook"
