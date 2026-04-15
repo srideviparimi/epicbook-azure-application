@@ -1,3 +1,9 @@
+- name: Install MySQL Python dependency
+  ansible.builtin.apt:
+    name: python3-pymysql
+    state: present
+    update_cache: yes
+  become: yes
 # --- STEP 1: CREATE DATABASE ---
 - name: Create the epicbook database
   community.mysql.mysql_db:
