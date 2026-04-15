@@ -1,10 +1,4 @@
 ---
-- name: Frontend configuration
-  hosts: frontend
-  become: true
-  roles:
-    - frontend
- 
 - name: backend configuration
   hosts: backend
   become: true
@@ -16,3 +10,9 @@
   become: true
   roles:
     - database
+
+- name: Frontend configuration
+  hosts: frontend
+  become: true
+  roles:
+    - frontend
