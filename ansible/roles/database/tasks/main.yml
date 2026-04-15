@@ -4,6 +4,13 @@
     state: present
     update_cache: yes
   become: yes
+
+- name: Install CA certificates
+  apt:
+    name: ca-certificates
+    state: present
+  become: yes
+
 # --- STEP 1: CREATE DATABASE ---
 - name: Create the epicbook database
   community.mysql.mysql_db:
@@ -12,6 +19,8 @@
     login_host: "{{ db_host }}"
     login_user: "{{ db_admin_user }}"
     login_password: "{{ db_admin_password }}"
+    login_port: 3306
+    ssl_ca: /etc/ssl/certs/ca-certificates.crt
 
 # --- STEP 2: CREATE APP USER ---
 - name: Create Database User
