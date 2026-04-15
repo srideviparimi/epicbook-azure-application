@@ -1,52 +1,62 @@
 - name: Install MySQL Python dependency
   ansible.builtin.apt:
-    name: python3-pymysql
+    name:
+      - python3-pymysql
+      - mysql-client
+      - ca-certificates
     state: present
     update_cache: yes
   become: yes
 
-- name: Install CA certificates
-  apt:
-    name: ca-certificates
-    state: present
+- name: Create MySQL SSL directory
+  ansible.builtin.file:
+    path: /etc/mysql/ssl
+    state: directory
+    mode: '0755'
   become: yes
 
-# --- STEP 1: CREATE DATABASE ---
-- name: Create the epicbook database
+- name: Download Azure MySQL CA certificate
+  ansible.builtin.get_url:
+    url: https://dl.cacerts.digicert.com/DigiCertGlobalRootCA.crt.pem
+    dest: /etc/mysql/ssl/DigiCertGlobalRootCA.crt.pem
+    mode: '0644'
+  become: yes
+
+- name: Create database
   community.mysql.mysql_db:
-    name: epicbook
+    name: "{{ db_name }}"
     state: present
     login_host: "{{ db_host }}"
     login_user: "{{ db_admin_user }}"
     login_password: "{{ db_admin_password }}"
     login_port: 3306
-    ssl_ca: /etc/ssl/certs/ca-certificates.crt
+    ssl_ca: /etc/mysql/ssl/DigiCertGlobalRootCA.crt.pem
     check_hostname: false
 
-
-# --- STEP 2: CREATE APP USER ---
-- name: Create Database User
+- name: Create application database user
   community.mysql.mysql_user:
-    name: ebadmin
+    name: appuser
     password: "{{ db_user_password }}"
-    priv: 'epicbook.*:ALL'
+    host: "%"
+    priv: "{{ db_name }}.*:ALL"
     state: present
-    host: '%'
     login_host: "{{ db_host }}"
     login_user: "{{ db_admin_user }}"
     login_password: "{{ db_admin_password }}"
+    login_port: 3306
+    ssl_ca: /etc/mysql/ssl/DigiCertGlobalRootCA.crt.pem
+    check_hostname: false
 
-# --- STEP 3: IMPORT SCHEMA ---
-- name: Import Database Schema and Seeds
-  community.mysql.mysql_db:
-    name: epicbook
-    state: import
-    target: "{{ app_dest }}/db/{{ item }}"
-    login_host: "{{ db_host }}"
-    login_user: "{{ db_admin_user }}"
-    login_password: "{{ db_admin_password }}"
+- name: Import database schema and seed data
+  ansible.builtin.shell: |
+    mysql --host={{ db_host }} \
+          --user={{ db_admin_user }} \
+          --password={{ db_admin_password }} \
+          --ssl-mode=REQUIRED \
+          {{ db_name }} < {{ app_dest }}/db/{{ item }}
   loop:
     - BuyTheBook_Schema.sql
     - author_seed.sql
     - books_seed.sql
-  ignore_errors: yes
+  args:
+    executable: /bin/bash
