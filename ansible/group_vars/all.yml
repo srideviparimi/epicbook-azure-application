@@ -9,4 +9,6 @@ db_name: epicbook
 db_admin_user: mysqladmin
 db_admin_password: Khammam12345
 
+db_user_password: Khammam12345
+
 ssh_public_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPF/CBnCBVTWOVcDHd4JEiBjDSeIl/loqZt5N1142n7t github
