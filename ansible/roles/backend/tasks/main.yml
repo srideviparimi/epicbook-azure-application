@@ -28,11 +28,16 @@
     group: www-data
     mode: '0755'
 
-- name: Create config directory
-  ansible.builtin.file:
-    path: "{{ app_dest }}/config"
-    state: directory
-    mode: '0755'
+- name: Copy application code
+  ansible.builtin.copy:
+    src: ../
+    dest: "{{ app_dest }}"
+
+# - name: Create config directory
+#   ansible.builtin.file:
+#     path: "{{ app_dest }}/config"
+#     state: directory
+#     mode: '0755'
 
 # --- CONFIG ---
 - name: Deploy config file
