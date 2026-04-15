@@ -30,7 +30,7 @@
 
 - name: Clone application code
   ansible.builtin.git:
-    repo: "https://github.com/pravinmishraaws/theepicbook.git"
+    repo: "https://github.com/srideviparimi/theepicbook.git"
     dest: "{{ app_dest }}"
     version: main
     force: yes
