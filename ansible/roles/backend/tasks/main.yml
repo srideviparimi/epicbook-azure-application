@@ -28,6 +28,12 @@
     group: www-data
     mode: '0755'
 
+- name: Create config directory
+  ansible.builtin.file:
+    path: "{{ app_dest }}/config"
+    state: directory
+    mode: '0755'
+
 # --- CONFIG ---
 - name: Deploy config file
   ansible.builtin.template:
