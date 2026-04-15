@@ -21,9 +21,8 @@
     login_password: "{{ db_admin_password }}"
     login_port: 3306
     ssl_ca: /etc/ssl/certs/ca-certificates.crt
-    ssl_verify_cert: yes
-  environment:
-    MYSQL_SSL_MODE: REQUIRED
+    check_hostname: false
+
 
 # --- STEP 2: CREATE APP USER ---
 - name: Create Database User
