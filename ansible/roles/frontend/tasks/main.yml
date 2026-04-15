@@ -11,6 +11,22 @@
     name: nginx
     state: present
 
+# --- DEPLOY CODE ---
+- name: Ensure app directory exists
+  ansible.builtin.file:
+    path: "{{ app_dest }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: www-data
+    mode: '0755'
+
+- name: Clone application code
+  ansible.builtin.git:
+    repo: "https://github.com/pravinmishraaws/theepicbook.git"
+    dest: "{{ app_dest }}"
+    version: main
+    force: yes
+
 - name: Deploy epicbook site config
   ansible.builtin.template:
     src: epicbook.conf.j2
